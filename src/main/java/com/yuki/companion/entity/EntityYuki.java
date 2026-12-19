@@ -23,7 +23,7 @@ public class EntityYuki extends EntityTameable {
   setCustomNameTag("Yuki"); setAlwaysRenderNameTag(true);
  }
  @Override protected void applyEntityAttributes() { super.applyEntityAttributes(); getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(30.0D); getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.28D); }
- @Override public void onLivingUpdate() { super.onLivingUpdate(); if (!world.isRemote && getOwner() != null && ticksExisted % 240 == 0 && getDistance(getOwner()) < 12) getOwner().sendMessage(new TextComponentString("§dYuki: §f¡Me gusta explorar contigo! ¿Qué hacemos ahora?")); }
+ @Override public void onLivingUpdate() { super.onLivingUpdate(); if (!world.isRemote && getOwner() != null && ticksExisted % 240 == 0 && getDistance(getOwner()) < 12) ((EntityPlayer)getOwner()).sendMessage(new TextComponentString("§dYuki: §f¡Me gusta explorar contigo! ¿Qué hacemos ahora?")); }
  @Override public boolean processInteract(EntityPlayer player, EnumHand hand) {
   if (world.isRemote) return true;
   if (player.isSneaking()) { Mode[] modes = Mode.values(); mode = modes[(mode.ordinal() + 1) % modes.length]; String label = mode == Mode.FOLLOW ? "seguir" : mode == Mode.STAY ? "quedarse" : mode == Mode.WOOD ? "buscar madera (experimental)" : "minería (experimental)"; player.sendMessage(new TextComponentString("§dYuki: §f¡Claro! Modo: " + label + ".")); return true; }
