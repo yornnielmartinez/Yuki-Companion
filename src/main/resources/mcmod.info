@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "yukicompanion",
+    "name": "Yuki Companion",
+    "description": "Una compañera amistosa que te sigue, conversa y te ayuda con tareas sencillas.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["yornnielmartinez"],
+    "credits": "Primera versión comunitaria",
+    "logoFile": "", "screenshots": [], "dependencies": []
+  }
+]
